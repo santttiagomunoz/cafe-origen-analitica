@@ -5,7 +5,7 @@ import {clientesRecurrentes} from './recurrentes-d2.js'
 // mc-9.2-d3
 
 
-function clientesRecurrentesSet(ventas){
+export function clientesRecurrentesSet(ventas){
     const vistos = new Set()
     const rescurrentes = new Set()
 

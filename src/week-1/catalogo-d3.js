@@ -54,10 +54,10 @@ export function productoEstrellaPorCiudad(ventas){
 
     for(const v of ventas){
 
-        const ciudad = normalizar(v.ciudades)
+        const ciudad = normalizar(v.ciudad)
         const producto = normalizar(v.producto)
 
-        if(!ciudades.has(ciudad)) ciudades.set(ciudad, new Map())
+        if(!ciudades.has(ciudad)){ciudades.set(ciudad, new Map())}
         
         const mapaProductos = ciudades.get(ciudad)
         mapaProductos.set(producto, (mapaProductos.get(producto) || 0) + 1)
@@ -74,7 +74,7 @@ export function productoEstrellaPorCiudad(ventas){
                     estrella = producto
                 }
             }
-            resultado [ciudad] = {
+            resultado[ciudad] = {
                 producto: estrella,
                 cantidad: maxCantidad
             }
@@ -112,3 +112,4 @@ function pruebas(ventasPrueba, catalogo){
 }
 
 //console.log(pruebas(ventasPrueba, catalogo))
+//console.log(productoEstrellaPorCiudad(ventas))

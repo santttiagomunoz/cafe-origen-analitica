@@ -135,15 +135,15 @@ export function parMasCercano(precios, presupuesto) {
 }
 
 //mc-11.6-d3
-const precios = catalogo.map(p => p.precio ).sort((a,b)=> a.precio - b.precio )
+// const precios = catalogo.map(p => p.precio ).sort((a,b)=> a.precio - b.precio )
 
-console.log(precios)
+// console.log(precios)
 
-const presupuestosPrueba = [100000, 140000, 40000]
+// const presupuestosPrueba = [100000, 140000, 40000]
 
-for(const presupuesto of presupuestosPrueba){
+// for(const presupuesto of presupuestosPrueba){
 
-  const par = parMasCercano(precios, presupuesto)
+//   const par = parMasCercano(precios, presupuesto)
 
-  console.log("par mas cercano: ", par)
-}
+//   console.log("par mas cercano: ", par)
+// }
