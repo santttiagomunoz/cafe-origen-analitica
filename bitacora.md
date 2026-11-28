@@ -207,3 +207,18 @@ Datos iniciales (índices 0 a 8):
 |mejorSemanaBruta()|O(n . k)|O(1)|
 |mejorSemana()|O(n)|O(1)|
 |parMasCercano()|O(n log n)|O(n)|
+
+### mc-12.6-d3 
+
+## Cierre de bitácora — v1.0
+
+### Resumen por MiniReto
+* **Clientes recurrentes:** Identifica los clientes que compran más de una vez sin duplicados.
+* **Producto estrella por ciudad:** Agrupa por ciudad y producto para hallar el de mayor frecuencia/venta en cada plaza.
+* **Combo regalo y par cercano:** Encuentra parejas de productos que sumen un valor objetivo o se acerquen al presupuesto sin excederlo.
+* **Primer cliente único:** Localiza el primer cliente con exactamente una compra respetando el orden del historial.
+* **Mejor semana / ventana deslizante:** Calcula la suma máxima de una ventana contigua de `k` días.
+
+### Estrategias de optimización aplicadas
+* **Eliminación de bucles anidados y cálculos repetidos:** Uso de estructuras hash (`Map` y `Set`) para conteos y búsquedas en una pasada, además de ventana deslizante restando el elemento saliente y sumando el entrante.
+* **Recorridos lineales y control de memoria:** Evitar recalcular desde cero en cada iteración y reducir estructuras intermedias innecesarias al escalar el volumen de ventas.

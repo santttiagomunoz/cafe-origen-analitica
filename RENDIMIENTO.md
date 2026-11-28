@@ -19,7 +19,7 @@
 |totalPorCiudadM()|Devuelve un objeto ciudad y totalVendido para cada ciudad|O(n^2)|O(n)|su complejidad temporal es cuadratica debido a que se recorre un bucle dentro de otro y su complejidad espacial es lineal debido a que la cantidad de elementos que almacene depende del tamanio del arreglo que recorre|39.184ms|
 |unidadesPorProducto()|Devuelve un objeto producto y cantidadVentas usando .Set .map .filter .reduce|O(n)|O(n)|su complejidad temporal es cuadratica debido a que se recorre un bucle dentro de otro y su complejidad espacial es lineal debido a que la cantidad de elementos que almacene depende del tamanio del arreglo que recorre|19.478ms|
 |topProductosPorValor()|Devuelve un arreglo de objetos con las 3 ventas con mayor valor dentro de las ventas|O(n)|O(n)|su complejidad temporal y espacial son lineales debido a que lo que devuelve es un arreglo, y este para su ejecucion y para su almacenamiento depende del tamanio de los datos que el arreglo contenga|6.48ms|
-|ventasDelDia()|Devuelve el numero de ventas realizado una fecha especifica|O(n)|O(n)|su complejidad temporal y espacial son lineales debido a que la funcion filter devulve un arreglo|0.5ms|
+|ventasDelDia()|Devuelve el numero de ventas realizado una fecha especifica|O(n)|O(n)|su complejidad temporal y espacial son lineales debido a que la funcion filter devulve un arreglo|0.5ms
 
 ### mc-8.2-d2
 **funciones totalCiudad versionadas y funcion recurrente**
@@ -124,3 +124,22 @@ al no tener que realizar un bucle dentro de otro para realizar las respectivas c
 |productoEstrellaPorCiudad|O n| O n |
 |primerClienteUnico|O n | O n|
 
+
+### mc-12.3-d3
+### compracion rendimiento V0 y V1
+|ventas|V0_ms|V1_ms|direferencia|
+|---|---|---|---|
+|10000|0.055|403.847|-403.792|
+|100000|0.04|96454.751|-96454.711|
+
+
+### mc-12.4-d3
+### funciones nuevas
+|funcion|Que realiza|Big O Temporal|Big O espacial|Justificacion|operaciones con 10000|
+|---|---|---|---|---|---|
+|mejorSemana|Encuentra el subarreglo de tamaño `k` con mayor suma acumulada usando ventana deslizante.|O(n)|O(1)|Calcula la suma inicial de `k` elementos y desliza la ventana restando el elemento que sale y sumando el que entra en un solo recorrido.|~2n ≈ 20.000 operaciones (para arreglo de 10.000)|
+|mejorSenamaBruta|Encuentra el subarreglo de tamaño `k` con mayor suma recalculando la suma desde cero en cada inicio.|O(n · k)|O(1)|Por cada inicio posible recorre hasta `k` elementos para sumar la ventana.|Hasta ~10.000 × k|
+|comboRegalo|Busca una pareja de productos del catálogo cuya suma coincida con el valor objetivo.|O(m) promedio / O(m log m)|O(m)|Usa estructura hash (`Map`/`Set`) para verificar complementos en un pase (o bien ordena + dos punteros, donde `m` es el tamaño del catálogo).|Depende del tamaño `m` del catálogo (no de 10.000 ventas)|
+|comboRegaloFuerzaBruta|Busca una pareja de productos del catálogo que sume el valor objetivo probando combinaciones.|O(m²)|O(1)|Compara pares `(i, j)` con bucles anidados sobre el catálogo (`m` = tamaño del catálogo).|Hasta `m(m - 1)/2` pares en el catálogo|
+|primerClienteUnico|Identifica el primer cliente en el historial de ventas que aparece exactamente una vez.|O(n)|O(u)|Cuenta frecuencias por cliente en un `Map` (`u` = clientes únicos) y luego devuelve el primero con conteo 1.|~2n ≈ 20.000 operaciones|
+|productoEstrellaporCiudad|Determina el producto más frecuente o vendido por cada ciudad a partir de las ventas.|O(n)|O(c · p)|Agrupa y acumula por ciudad y producto en un recorrido lineal (`c` = ciudades, `p` = productos).|~n a 2n ≈ 10.000–20.000 operaciones|
