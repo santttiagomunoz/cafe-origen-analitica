@@ -176,9 +176,9 @@ decido quedarme con la version totalCiudadUnaPasada ya que su Big o espacial sie
 
 precio: memoria -> el set guarda hasta 1 elemento por cliento O(n) en espacio
 
-### mc-11.3-d3
-### primeras 3 posiciones de la ventana con k=7
 
+### mc-11.3-d3
+### Primeras 3 posiciones de la ventana (k = 7, septiembre)
 
 Datos iniciales (índices 0 a 8):
 `[320, 410, 280, 390, 510, 620, 700, 300, 290, ...]`
@@ -199,3 +199,11 @@ Datos iniciales (índices 0 a 8):
    * Sale: `410` (índice `1`) | Entra: `290` (índice `8`)
    * Cálculo: `3210 - 410 + 290`
    * **Total ventana 3:** `3090`
+
+
+### mc-11.7-d3
+|funcion| complejidad temporal Big O| complejidad espacial Big O|
+|---|---|---|
+|mejorSemanaBruta()|O(n . k)|O(1)|
+|mejorSemana()|O(n)|O(1)|
+|parMasCercano()|O(n log n)|O(n)|
